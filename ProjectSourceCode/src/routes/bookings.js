@@ -98,6 +98,20 @@ function register(app, db, deps) {
     if (!Number.isInteger(id) || id > 2147483647) return res.status(404).json({ error: 'Booking not found.' });
     try {
       const updated = await db.tx(async t => {
+        if (status === 'accepted' && role === 'musician') {
+          const parties = await t.oneOrNone(
+            'SELECT customer_id, musician_id FROM bookings WHERE booking_id = $1 AND musician_id = $2',
+            [id, userId]);
+          if (!parties) throw new HttpError(404, 'Booking not found.');
+
+          // Lock both schedules in a consistent order before taking any booking row locks.
+          // A winning transaction may also update other requests for the same slot.
+          const scheduleIds = [parties.customer_id, parties.musician_id].sort((a, b) => a - b);
+          for (const scheduleId of scheduleIds) {
+            await t.any('SELECT pg_advisory_xact_lock($1, $2)', [3308, scheduleId]);
+          }
+        }
+
         // Lock the row so two changes to the same booking are applied one at a time.
         const booking = await t.oneOrNone(
           `SELECT booking_id, customer_id, musician_id, availability_id, status,
@@ -117,8 +131,6 @@ function register(app, db, deps) {
         if (booking.past) throw new HttpError(400, 'Past bookings cannot be changed.');
 
         if (status === 'accepted') {
-          // Serialize accepts for one musician so the overlap check below can't race.
-          await t.any('SELECT pg_advisory_xact_lock($1)', [booking.musician_id]);
           if (booking.availability_id !== null) {
             const taken = await t.oneOrNone(
               "SELECT 1 FROM bookings WHERE availability_id = $1 AND status = 'accepted' AND booking_id <> $2",
@@ -128,9 +140,18 @@ function register(app, db, deps) {
           const clash = await t.oneOrNone(
             `SELECT 1 FROM bookings
              WHERE musician_id = $1 AND status = 'accepted' AND booking_id <> $2
-               AND event_date = $3 AND start_time < $5 AND $4 < end_time`,
+               AND event_date = $3 AND start_time < $5 AND $4 < end_time
+             LIMIT 1`,
             [booking.musician_id, id, booking.event_date, booking.start_time, booking.end_time]);
           if (clash) throw new HttpError(409, 'You already have an accepted booking that overlaps this time.');
+
+          const customerClash = await t.oneOrNone(
+            `SELECT 1 FROM bookings
+             WHERE customer_id = $1 AND status = 'accepted' AND booking_id <> $2
+               AND event_date = $3 AND start_time < $5 AND $4 < end_time
+             LIMIT 1`,
+            [booking.customer_id, id, booking.event_date, booking.start_time, booking.end_time]);
+          if (customerClash) throw new HttpError(409, 'This customer already has an accepted booking that overlaps this time.');
         }
 
         const row = await t.one(

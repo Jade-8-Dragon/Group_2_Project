@@ -22,7 +22,7 @@ Response (significant part): My Bookings page: lists requests for customers and 
 
   async function api(url, options) {
     const res = await fetch(url, options);
-    if (res.status === 401) { window.location.href = '/login'; return null; }
+    if (res.status === 401) { window.location.href = '/login'; return undefined; }
     const body = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(body.error || 'Something went wrong.');
     return body;
@@ -97,30 +97,33 @@ Response (significant part): My Bookings page: lists requests for customers and 
   }
 
   function render(data, role) {
-    const now = today();
-    const customerList = data.asCustomer;
-    const musicianList = data.asMusician;
+    const bookings = role === 'customer' ? data?.asCustomer : data?.asMusician;
+    if (!Array.isArray(bookings)) throw new Error('Could not load your bookings.');
+
     content.replaceChildren();
-    if (role === 'customer') {
-      const upcoming = customerList.filter(b => b.event_date >= now);
-      const past = customerList.filter(b => b.event_date < now);
-      if (!customerList.length) {
-        const empty = el('p', 'text-muted', 'You have not requested any bookings yet. Find a musician on ');
+    if (!bookings.length) {
+      const empty = el('p', 'text-muted', 'You don’t have any saved bookings yet.');
+      if (role === 'customer') {
+        empty.appendChild(document.createTextNode(' Find a musician on '));
         const link = el('a', '', 'Discover');
         link.href = '/discover';
         empty.appendChild(link);
         empty.appendChild(document.createTextNode('.'));
-        content.appendChild(empty);
-        return;
       }
+      content.appendChild(empty);
+      return;
+    }
+
+    const now = today();
+    const upcoming = bookings.filter(b => b.event_date >= now);
+    const past = bookings.filter(b => b.event_date < now);
+    if (role === 'customer') {
       content.appendChild(section('Upcoming', upcoming, 'customer', false));
       content.appendChild(section('Past', past, 'customer', true));
       return;
     }
-    const upcoming = musicianList.filter(b => b.event_date >= now);
     const pending = upcoming.filter(b => b.status === 'pending');
     const rest = upcoming.filter(b => b.status !== 'pending');
-    const past = musicianList.filter(b => b.event_date < now);
     content.appendChild(section('Pending', pending, 'musician', false));
     content.appendChild(section('Upcoming', rest, 'musician', false));
     content.appendChild(section('Past', past, 'musician', true));
@@ -135,8 +138,9 @@ Response (significant part): My Bookings page: lists requests for customers and 
         role = me.user_type;
       }
       const data = await api('/api/bookings');
-      if (data) render(data, role);
+      if (data !== undefined) render(data, role);
     } catch (err) {
+      document.getElementById('bookings-loading')?.remove();
       showError(err.message);
     }
   }
