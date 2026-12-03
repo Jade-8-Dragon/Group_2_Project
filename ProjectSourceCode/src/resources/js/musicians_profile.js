@@ -1,4 +1,4 @@
-javascript
+
 // Musician profile page behavior. Loaded with `defer`, so the DOM is ready when this runs.
 
 let currentBio = ''; // the real saved bio, not the "No bio yet." fallback
