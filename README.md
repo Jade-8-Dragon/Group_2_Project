@@ -88,7 +88,14 @@ The link to the deployed application will be posted here when the app is complet
 
 # Running the Tests
 
-## From the project root, run 'npm install', and 'npm test'
+From `ProjectSourceCode/`, with Docker running (see [`ProjectSourceCode/test/README.md`](ProjectSourceCode/test/README.md) for setup):
+
+```bash
+docker compose -p lab10-tests -f docker-compose.test.yaml run --rm --no-deps tests npm ci
+docker compose -p lab10-tests -f docker-compose.test.yaml up --abort-on-container-exit --exit-code-from tests
+```
+
+`npm test` runs the `node:test` unit tests (`test/*.test.js`) and then the Mocha integration tests (`test/*.spec.js`) against a separate test database.
 
 
 # Database Documentation
@@ -134,6 +141,26 @@ Stores reviews submitted by customers about musicians.
 - `created_at`: Timestamp indicating when the review was created.
 
 The schema prevents users from reviewing themselves. The application should also validate that the reviewer is a customer and the reviewed account is a musician.
+
+- `booking_id`: The booking the review is for (unique, so one review per booking). Reviews with a booking show as "Verified booking". The app only accepts a new review for the customer's own accepted booking after its date.
+
+### Feature tables (`src/init_data/features.sql`)
+
+- `availability`: slots a musician posts on the Create page (`event_date`, `start_time`, `end_time`, `area`, `price`).
+- `bookings`: a customer's request for an availability slot, with `status` `pending`, `accepted`, `declined` or `cancelled`. A unique index allows only one accepted booking per slot, and accepting also rejects an overlapping accepted booking on the same day.
+- `favorites`: musicians a user saved (`user_id`, `musician_id`).
+- `messages`: messages between a customer and a musician (`sender_id`, `recipient_id`, `body`, `read_at`).
+- `musician_profiles` also gets `genre` and `featured_song_url`.
+
+The API and page behavior for each feature are described in [`specs/`](specs/).
+
+### Updating an existing database
+
+New databases get these tables automatically. A database created before them can be updated without losing data, because every statement in `features.sql` is safe to run again:
+
+```bash
+docker compose exec -T db psql -U postgres -d group_project < src/init_data/features.sql
+```
 
 ## Running the Database
 
