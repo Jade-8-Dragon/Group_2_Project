@@ -184,6 +184,7 @@ async function setupGenreEditor(current) {
 
 // ---------- Profile ----------
 const viewingOwnProfile = /^\/profile\/?$/i.test(window.location.pathname);
+document.getElementById('edit-profile').hidden = !viewingOwnProfile;
 
 async function loadProfile() {
     try {

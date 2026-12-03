@@ -23,6 +23,11 @@
                href="javascript:history.back()">&larr; Back</a>
         </div>
 
+        <!-- Reserve Music logo -->
+        <a class="reserve-logo-link" href="/discover" aria-label="Reserve Music Discover">
+            <img class="reserve-logo" src="/img/reserve-music-logo.png" alt="Reserve Music">
+        </a>
+
         <!-- Four middle buttons -->
         <div class="d-flex flex-grow-1 justify-content-center flex-wrap gap-3">
             <a class="btn btn-outline-dark" href="/bookings">My Bookings</a>
@@ -44,7 +49,7 @@
             <h1 class="h3 mb-4">My Bookings</h1>
             <div id="bookings-error" class="alert alert-danger d-none" role="alert"></div>
             <div id="bookings-content">
-                <p class="text-muted">Loading your bookings...</p>
+                <p id="bookings-loading" class="text-muted">Loading your bookings...</p>
             </div>
         </main>
     </body>

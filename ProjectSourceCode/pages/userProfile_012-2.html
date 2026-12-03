@@ -23,31 +23,36 @@
 
     <body class="bg-light">
         <!--Nav bar: Back on the left, Logout / Home / Profile on the right (same as the other wireframes)-->
-        <nav class="navbar bg-white border-bottom py-3">
-            <div class="container d-flex align-items-center flex-wrap gap-3">
+<nav class="navbar bg-white border-bottom py-3">
+    <div class="container d-flex align-items-center flex-wrap gap-3">
 
-                <!-- Far left -->
-                <div class="flex-shrink-0">
-                    <a class="btn btn-link text-dark text-decoration-none"
-                       href="javascript:history.back()">&larr; Back</a>
-                </div>
+        <!-- Far left -->
+        <div class="flex-shrink-0">
+            <a class="btn btn-link text-dark text-decoration-none"
+               href="javascript:history.back()">&larr; Back</a>
+        </div>
 
-                <!-- Four middle buttons -->
-                <div class="d-flex flex-grow-1 justify-content-center flex-wrap gap-3">
-                    <a class="btn btn-outline-dark" href="/bookings">My Bookings</a>
-                    <a class="btn btn-outline-dark" href="/messages">Messages</a>
-                    <a class="btn btn-outline-dark" href="/favorites">Saved</a>
-                    <a class="btn btn-outline-dark" href="/">Home</a>
-                </div>
+        <!-- Reserve Music logo -->
+<a class="reserve-logo-link" href="/discover" aria-label="Reserve Music Discover">
+    <img class="reserve-logo" src="/img/reserve-music-logo.png" alt="Reserve Music">
+</a>
 
-                <!-- Far right -->
-                <div class="d-flex flex-shrink-0 gap-2">
-                    <a class="btn btn-outline-dark" href="/profile">Profile</a>
-                    <a class="btn btn-outline-dark" href="/logout">Logout</a>
-                </div>
+        <!-- Four middle buttons -->
+        <div class="d-flex flex-grow-1 justify-content-center flex-wrap gap-3">
+            <a class="btn btn-outline-dark" href="/bookings">My Bookings</a>
+            <a class="btn btn-outline-dark" href="/messages">Messages</a>
+            <a class="btn btn-outline-dark" href="/favorites">Saved</a>
+            <a class="btn btn-outline-dark" href="/">Home</a>
+        </div>
 
-            </div>
-        </nav>
+        <!-- Far right -->
+        <div class="d-flex flex-shrink-0 gap-2">
+            <a class="btn btn-outline-dark" href="/profile">Profile</a>
+            <a class="btn btn-outline-dark" href="/logout">Logout</a>
+        </div>
+
+    </div>
+</nav>
 
         <main class="container my-5">
             <!--Profile card: avatar left, username + bio right (from profile.jpeg)-->

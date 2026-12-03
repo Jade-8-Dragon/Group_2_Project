@@ -233,6 +233,27 @@ describe('Bookings', () => {
       expect(row.status).to.equal('pending');
     });
 
+    it('blocks simultaneous overlapping accepts for the same customer across musicians', async () => {
+      const s1 = await makeSlot(musician, { dayOffset: 56, start: '18:00', end: '21:00' });
+      const s2 = await makeSlot(otherMusician, { dayOffset: 56, start: '20:00', end: '23:00' });
+      const a = await cAgent.post('/api/bookings').send({ availability_id: s1.availability_id });
+      const b = await cAgent.post('/api/bookings').send({ availability_id: s2.availability_id });
+      expect(a).to.have.status(201);
+      expect(b).to.have.status(201);
+
+      const results = await Promise.all([
+        mAgent.patch('/api/bookings/' + a.body.booking_id).send({ status: 'accepted' }),
+        oAgent.patch('/api/bookings/' + b.body.booking_id).send({ status: 'accepted' })
+      ]);
+
+      expect(results.map(result => result.status).sort()).to.deep.equal([200, 409]);
+      expect(results.find(result => result.status === 409).body.error).to.include('customer');
+      const saved = await cAgent.get('/api/bookings');
+      const ids = [a.body.booking_id, b.body.booking_id];
+      expect(saved.body.asCustomer.filter(booking => ids.includes(booking.booking_id) && booking.status === 'accepted'))
+        .to.have.length(1);
+    });
+
     it('allows back-to-back accepted bookings and different days', async () => {
       const s1 = await makeSlot(musician, { dayOffset: 52, start: '12:00', end: '14:00' });
       const s2 = await makeSlot(musician, { dayOffset: 52, start: '14:00', end: '16:00' });

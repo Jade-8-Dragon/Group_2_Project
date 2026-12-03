@@ -4,6 +4,8 @@
 -- Every statement is safe to run again, so an EXISTING database can be updated with:
 --   docker compose exec -T db psql -U postgres -d group_project < src/init_data/features.sql
 
+ALTER TABLE users ADD COLUMN IF NOT EXISTS bio TEXT;
+
 -- Genre (#119) and the song/album featured on Discover (#121)
 ALTER TABLE musician_profiles ADD COLUMN IF NOT EXISTS genre VARCHAR(50);
 ALTER TABLE musician_profiles ADD COLUMN IF NOT EXISTS featured_song_url TEXT;

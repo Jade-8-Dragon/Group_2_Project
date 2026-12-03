@@ -406,7 +406,6 @@ body.registration-page {
     margin-right: 0;
 }
 
-<<<<<<< HEAD
 .top-nav {
     justify-content: flex-start;
     flex-wrap: wrap;
@@ -434,7 +433,6 @@ body.registration-page {
     position: static;
     margin-left: auto;
 }
-=======
 /* =========================
    PROFILE PAGES (user + musician)
    Same orange / light purple theme as login and register (issue #92).
@@ -525,4 +523,18 @@ body.registration-page {
     background-color: var(--orange-dark);
     border-color: var(--orange-dark);
 }
->>>>>>> origin
+/* Reserve Music logo */
+.reserve-logo {
+    display: block;
+    width: 144px;
+    max-width: 100%;
+    height: auto;
+}
+
+.reserve-logo-link {
+    flex-shrink: 0;
+}
+
+.reserve-logo-form {
+    margin: 0 auto 16px;
+}

@@ -10,6 +10,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Post availability</title>
+    <link rel="stylesheet" href="/css/style.css">
 
     <style>
         body {
@@ -21,15 +22,16 @@
         /* Top Navigation */
         .top-nav {
             display: flex;
-            justify-content: center;
+            flex-wrap: wrap;
             align-items: center;
+            gap: 12px;
             padding: 20px;
-            position: relative;
             background-color: white;
         }
 
         .search-bar {
-            width: 40%;
+            flex: 1 1 160px;
+            min-width: 0;
             padding: 12px;
             border: 1px solid #ccc;
             border-radius: 25px;
@@ -37,10 +39,7 @@
         }
 
         .about-button {
-            position: absolute;
-            right: 20px;
-            top: 50%;
-            transform: translateY(-50%);
+            margin-left: auto;
             text-decoration: none;
             color: black;
         }
@@ -167,6 +166,9 @@
 
     <!-- Top Navigation -->
     <div class="top-nav">
+        <a class="reserve-logo-link" href="/discover" aria-label="Reserve Music Discover">
+            <img class="reserve-logo" src="/img/reserve-music-logo.png" alt="Reserve Music">
+        </a>
 
         <input type="search" class="search-bar"
             placeholder="Search...">
