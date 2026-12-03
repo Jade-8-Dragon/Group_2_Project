@@ -14,22 +14,36 @@
         <script src="/js/messages_page.js" defer></script>
     </head>
     <body class="bg-light">
-        <nav class="navbar bg-white border-bottom">
-            <div class="container gap-2 justify-content-start">
-                <a class="reserve-logo-link" href="/discover" aria-label="Reserve Music Discover">
-                    <img class="reserve-logo" src="/img/reserve-music-logo.png" alt="Reserve Music">
-                </a>
-                <a class="btn btn-link text-dark text-decoration-none" href="javascript:history.back()">&larr; Back</a>
-                <div class="d-flex flex-wrap justify-content-end gap-2">
-                    <a class="btn btn-outline-dark" href="/bookings">My Bookings</a>
-                    <a class="btn btn-outline-dark" href="/messages">Messages</a>
-                    <a class="btn btn-outline-dark" href="/favorites">Saved</a>
-                    <a class="btn btn-outline-dark" href="/logout">Logout</a>
-                    <a class="btn btn-outline-dark" href="/">Home</a>
-                    <a class="btn btn-outline-dark" href="/profile">Profile</a>
-                </div>
-            </div>
-        </nav>
+<nav class="navbar bg-white border-bottom py-3">
+    <div class="container d-flex align-items-center flex-wrap gap-3">
+
+        <!-- Far left -->
+        <div class="flex-shrink-0">
+            <a class="btn btn-link text-dark text-decoration-none"
+               href="javascript:history.back()">&larr; Back</a>
+        </div>
+
+        <!-- Reserve Music logo -->
+        <a class="reserve-logo-link" href="/discover" aria-label="Reserve Music Discover">
+            <img class="reserve-logo" src="/img/reserve-music-logo.png" alt="Reserve Music">
+        </a>
+
+        <!-- Four middle buttons -->
+        <div class="d-flex flex-grow-1 justify-content-center flex-wrap gap-3">
+            <a class="btn btn-outline-dark" href="/bookings">My Bookings</a>
+            <a class="btn btn-outline-dark" href="/messages">Messages</a>
+            <a class="btn btn-outline-dark" href="/favorites">Saved</a>
+            <a class="btn btn-outline-dark" href="/">Home</a>
+        </div>
+
+        <!-- Far right -->
+        <div class="d-flex flex-shrink-0 gap-2">
+            <a class="btn btn-outline-dark" href="/profile">Profile</a>
+            <a class="btn btn-outline-dark" href="/logout">Logout</a>
+        </div>
+
+    </div>
+</nav>
 
         <main class="container my-4">
             <h1 class="h3 mb-3">Messages</h1>
