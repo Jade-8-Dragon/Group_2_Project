@@ -1,3 +1,4 @@
+javascript
 // Musician profile page behavior. Loaded with `defer`, so the DOM is ready when this runs.
 
 let currentBio = ''; // the real saved bio, not the "No bio yet." fallback
@@ -204,7 +205,6 @@ async function loadProfile() {
             featureBox.hidden = false;
             setupGenreEditor(p.genre);
             document.getElementById('song-editor').hidden = false;
-            document.getElementById('bio-edit').classList.remove('d-none');
             document.getElementById('profile-email').hidden = false;
         }
 
@@ -229,64 +229,7 @@ async function loadProfile() {
     }
 }
 
-// ---------- Editable bio ----------
-function updateBioCount() {
-    const len = document.getElementById('bio-input').value.length;
-    document.getElementById('bio-count').textContent = len + '/500';
-}
-
-function startBioEdit() {
-    document.getElementById('bio-input').value = currentBio;
-    document.getElementById('bio-error').textContent = '';
-    updateBioCount();
-    document.getElementById('bio').classList.add('d-none');
-    document.getElementById('bio-edit').classList.add('d-none');
-    document.getElementById('bio-editor').classList.remove('d-none');
-    document.getElementById('bio-input').focus();
-}
-
-function cancelBioEdit() {
-    document.getElementById('bio-editor').classList.add('d-none');
-    document.getElementById('bio').classList.remove('d-none');
-    document.getElementById('bio-edit').classList.remove('d-none');
-}
-
-async function saveBio() {
-    const saveBtn = document.getElementById('bio-save');
-    const errorBox = document.getElementById('bio-error');
-    const bio = document.getElementById('bio-input').value.trim();
-
-    saveBtn.disabled = true;
-    errorBox.textContent = '';
-    try {
-        const res = await fetch('/api/profile', {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ bio })
-        });
-        if (res.status === 401) { window.location.href = '/login'; return; }
-        const data = await res.json();
-        if (!res.ok) {
-            errorBox.textContent = data.error || 'Could not save bio.';
-            return;
-        }
-        currentBio = data.bio;
-        setText('bio', currentBio, 'No bio yet.');
-        cancelBioEdit();
-    } catch (err) {
-        console.error('Could not save bio', err);
-        errorBox.textContent = 'Could not save bio.';
-    } finally {
-        saveBtn.disabled = false;
-    }
-}
-
 // ---------- Wire everything up ----------
-document.getElementById('bio-edit').addEventListener('click', startBioEdit);
-document.getElementById('bio-save').addEventListener('click', saveBio);
-document.getElementById('bio-cancel').addEventListener('click', cancelBioEdit);
-document.getElementById('bio-input').addEventListener('input', updateBioCount);
-
 songForm.addEventListener('submit', saveSongs);
 featureButton.addEventListener('click', featureShownSong);
 loadProfile();
