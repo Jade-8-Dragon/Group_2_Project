@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!--
+  Gen AI usage (CSCI 3308 syllabus, "Usage of Gen AI tools"): Claude (Anthropic), via Claude Code, 2026-12-02.
+  Prompt: "First check github again for anything new, then launch agents to spec & build each one (tests first) - then open a PR"
+  Response (significant part): Messages page shell: conversation list left, open thread and send box right.
+-->
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Reserve Music | Messages</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="/css/style.css">
+        <script src="/js/messages_page.js" defer></script>
+    </head>
+    <body class="bg-light">
+        <nav class="navbar bg-white border-bottom">
+            <div class="container">
+                <a class="btn btn-link text-dark text-decoration-none" href="javascript:history.back()">&larr; Back</a>
+                <div class="d-flex flex-wrap justify-content-end gap-2">
+                    <a class="btn btn-outline-dark" href="/bookings">My Bookings</a>
+                    <a class="btn btn-outline-dark" href="/messages">Messages</a>
+                    <a class="btn btn-outline-dark" href="/favorites">Saved</a>
+                    <a class="btn btn-outline-dark" href="/logout">Logout</a>
+                    <a class="btn btn-outline-dark" href="/">Home</a>
+                    <a class="btn btn-outline-dark" href="/profile">Profile</a>
+                </div>
+            </div>
+        </nav>
+
+        <main class="container my-4">
+            <h1 class="h3 mb-3">Messages</h1>
+            <div id="messages-error" class="alert alert-danger" role="alert" hidden></div>
+            <div class="row g-3">
+                <div class="col-12 col-md-4">
+                    <div class="card shadow-sm">
+                        <div class="card-header">Conversations</div>
+                        <div id="conversation-list" class="list-group list-group-flush"></div>
+                        <p id="conversation-empty" class="text-muted p-3 mb-0" hidden>
+                            No conversations yet. Open a musician's profile and press Message to start one.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-8">
+                    <div class="card shadow-sm">
+                        <div id="thread-title" class="card-header">Select a conversation</div>
+                        <div id="thread-messages" class="card-body" style="height: 50vh; overflow-y: auto;">
+                            <p id="thread-placeholder" class="text-muted mb-0">Choose a conversation on the left.</p>
+                        </div>
+                        <form id="send-form" class="card-footer d-flex gap-2" hidden>
+                            <label for="send-body" class="visually-hidden">Message</label>
+                            <textarea id="send-body" class="form-control" rows="2" maxlength="2000" placeholder="Write a message"></textarea>
+                            <button type="submit" class="btn btn-dark align-self-end">Send</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="text-center text-muted py-3">
+            <p class="mb-0">&copy; 2026 Group 2 Project</p>
+        </footer>
+    </body>
+</html>

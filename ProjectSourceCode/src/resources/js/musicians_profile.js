@@ -15,7 +15,46 @@ const songInputs = Array.from(songForm.querySelectorAll('input'));
 const songSave = document.getElementById('song-save');
 const songStatus = document.getElementById('song-status');
 
+// ---------- Featured song + genre (own profile only) ----------
+const featureBox = document.getElementById('feature-song');
+const featureButton = document.getElementById('feature-song-button');
+const featureStatus = document.getElementById('feature-song-status');
+let shownSong = null;     // the song currently in the player
+let featuredUrl = null;   // the song shown on Discover (chosen, or the first song)
+
+function updateFeatureButton() {
+    const isFeatured = !!shownSong && shownSong.url === featuredUrl;
+    featureButton.disabled = !shownSong || isFeatured;
+    featureButton.textContent = isFeatured ? 'Featured on Discover' : 'Feature this song';
+}
+
+async function featureShownSong() {
+    if (!shownSong) return;
+    featureButton.disabled = true;
+    featureStatus.classList.remove('text-danger');
+    featureStatus.textContent = '';
+    try {
+        const res = await fetch('/api/profile/featured-song', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url: shownSong.url }),
+        });
+        if (res.status === 401) { window.location.href = '/login'; return; }
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Could not feature this song.');
+        featuredUrl = data.featured_song ? data.featured_song.url : null;
+        featureStatus.textContent = 'Shown on Discover.';
+    } catch (error) {
+        featureStatus.classList.add('text-danger');
+        featureStatus.textContent = error.message;
+    } finally {
+        updateFeatureButton();
+    }
+}
+
 function showSong(song, selected) {
+    shownSong = song;
+    updateFeatureButton();
     for (const button of songTabs.children) {
         button.classList.toggle('active', button === selected);
         button.setAttribute('aria-pressed', String(button === selected));
@@ -61,6 +100,7 @@ function renderSongs(songs) {
         firstSong ??= song;
     }
     songHeader.hidden = !firstSong;
+    if (!firstSong) { shownSong = null; updateFeatureButton(); }
     if (firstSong) {
         showSong(firstSong, songTabs.firstElementChild);
     } else {
@@ -99,6 +139,49 @@ async function saveSongs(event) {
     }
 }
 
+async function setupGenreEditor(current) {
+    const box = document.getElementById('genre-editor');
+    const select = document.getElementById('genre-select');
+    const status = document.getElementById('genre-status');
+    try {
+        const res = await fetch('/api/genres');
+        if (!res.ok) return;
+        for (const genre of await res.json()) {
+            const option = document.createElement('option');
+            option.value = genre;
+            option.textContent = genre;
+            select.append(option);
+        }
+    } catch (error) {
+        console.error('Could not load genres', error);
+        return;
+    }
+    select.value = current || '';
+    box.hidden = false;
+    select.addEventListener('change', async () => {
+        select.disabled = true;
+        status.classList.remove('text-danger');
+        status.textContent = '';
+        try {
+            const res = await fetch('/api/profile/genre', {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ genre: select.value }),
+            });
+            if (res.status === 401) { window.location.href = '/login'; return; }
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'Could not save genre.');
+            setText('genre', data.genre, 'Not set');
+            status.textContent = 'Genre saved.';
+        } catch (error) {
+            status.classList.add('text-danger');
+            status.textContent = error.message;
+        } finally {
+            select.disabled = false;
+        }
+    });
+}
+
 // ---------- Profile ----------
 const viewingOwnProfile = /^\/profile\/?$/i.test(window.location.pathname);
 
@@ -114,19 +197,21 @@ async function loadProfile() {
         const p = await res.json();
         if (!p) throw new Error('Musician not found.');
 
+        featuredUrl = p.featured_song ? p.featured_song.url : null;
         renderSongs(p.songs || []);
         if (viewingOwnProfile) {
+            featureBox.hidden = false;
+            setupGenreEditor(p.genre);
             document.getElementById('song-editor').hidden = false;
             document.getElementById('bio-edit').classList.remove('d-none');
             document.getElementById('profile-email').hidden = false;
-            document.getElementById('profile-reviews').hidden = false;
-            loadReviews();
         }
 
         setText('musician-name', p.stage_name || p.username, 'Musician');
         setText('username', '@' + p.username, '');
         currentBio = p.bio || '';
         setText('bio', p.bio, 'No bio yet.');
+        setText('genre', p.genre, 'Not set');
         setText('location', p.location, 'Not set');
         setText('email', p.email, '');
         // Postgres NUMERIC arrives as a string, so convert before formatting
@@ -140,40 +225,6 @@ async function loadProfile() {
     } catch (err) {
         console.error('Could not load profile', err);
         songPlayer.textContent = err.message;
-    }
-}
-
-// ---------- Reviews ----------
-async function loadReviews() {
-    const box = document.getElementById('reviews');
-    try {
-        const res = await fetch('/api/reviews');
-        if (!res.ok) { box.textContent = 'Could not load reviews.'; return; }
-        const reviews = await res.json();
-
-        box.textContent = '';
-        if (reviews.length === 0) {
-            box.textContent = 'No reviews yet.';
-            return;
-        }
-
-        reviews.forEach(r => {
-            const item = document.createElement('div');
-            item.className = 'border rounded p-3 mb-2';
-
-            const head = document.createElement('strong');
-            head.textContent = r.customer_name + ' · ' + '★'.repeat(r.rating);
-
-            const body = document.createElement('p');
-            body.className = 'mb-0';
-            body.textContent = r.comment || '';
-
-            item.append(head, body);
-            box.appendChild(item);
-        });
-    } catch (err) {
-        console.error('Could not load reviews', err);
-        box.textContent = 'Could not load reviews.';
     }
 }
 
@@ -236,4 +287,5 @@ document.getElementById('bio-cancel').addEventListener('click', cancelBioEdit);
 document.getElementById('bio-input').addEventListener('input', updateBioCount);
 
 songForm.addEventListener('submit', saveSongs);
+featureButton.addEventListener('click', featureShownSong);
 loadProfile();

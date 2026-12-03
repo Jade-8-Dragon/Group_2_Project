@@ -57,7 +57,7 @@ describe('POST /register (integration tests)', () => {
       .send(validUser);
 
     expect(res).to.have.status(302);
-    expect(res.headers.location).to.equal('/login');
+    expect(res.headers.location).to.equal('/login?message=verify-email');
 
     const rows = await db.any(
       'SELECT username, email, user_type, password_hash FROM users WHERE username = $1',

@@ -21,12 +21,12 @@ test('directory lookup uses parameterized SQL and musician accounts only', async
     observed = { sql, params };
     return [{ user_id: 3, stage_name: 'Sarah' }];
   } };
-  const result = await listMusicians(db, "rock' OR 1=1 --");
+  const result = await listMusicians(db, { search: "rock' OR 1=1 --" });
   assert.equal(result.length, 1);
   assert.match(observed.sql, /u\.user_type = 'musician'/);
   assert.match(observed.sql, /LIMIT 50/);
   assert.doesNotMatch(observed.sql, /OR 1=1/);
-  assert.deepEqual(observed.params, ["rock' OR 1=1 --", "%rock' OR 1=1 --%"]);
+  assert.deepEqual(observed.params, ["rock' OR 1=1 --", "%rock' OR 1=1 --%", null, null, null, null]);
   assert.doesNotMatch(observed.sql, /password_hash/);
 });
 

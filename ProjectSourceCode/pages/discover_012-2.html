@@ -100,6 +100,69 @@
             border-radius: 10px;
         }
 
+        /* Filters and musician cards */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: flex-end;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .filter-bar label {
+            display: block;
+            font-size: 14px;
+            text-align: left;
+            margin-bottom: 4px;
+        }
+
+        .filter-bar select,
+        .filter-bar input {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .filter-error {
+            color: #b00020;
+            margin-bottom: 10px;
+        }
+
+        .musician-card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 14px;
+            margin: 12px auto;
+            max-width: 560px;
+            text-align: left;
+        }
+
+        .musician-card h3,
+        .musician-card p {
+            margin: 4px 0;
+        }
+
+        .musician-genre {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 12px;
+            background: #eee;
+            font-size: 13px;
+        }
+
+        .featured-song {
+            margin-top: 10px;
+        }
+
+        .featured-song iframe {
+            display: block;
+            width: 100%;
+            border: 0;
+            border-radius: 8px;
+        }
+
         /* Bottom Navigation */
         .bottom-nav {
             position: fixed;
@@ -160,6 +223,30 @@
         <h1>Discover</h1>
         <p>Explore active bands and musicians!</p>
 
+        <form id="filter-bar" class="filter-bar" aria-label="Filter musicians">
+            <div>
+                <label for="filter-genre">Genre</label>
+                <select id="filter-genre">
+                    <option value="">Any genre</option>
+                </select>
+            </div>
+            <div>
+                <label for="filter-location">Location</label>
+                <input type="text" id="filter-location" maxlength="100" placeholder="City or area">
+            </div>
+            <div>
+                <label for="filter-max-price">Max starting price ($)</label>
+                <input type="number" id="filter-max-price" min="0" step="1" placeholder="Any">
+            </div>
+            <div>
+                <label for="filter-date">Event date</label>
+                <input type="date" id="filter-date">
+            </div>
+            <button type="submit" id="filter-apply">Apply</button>
+            <button type="button" id="filter-clear">Clear</button>
+        </form>
+        <div id="filter-error" class="filter-error" role="alert" hidden></div>
+
         <div class="category">
             <h2>Musicians</h2>
 
@@ -185,11 +272,13 @@
     <nav class="bottom-nav">
         <a href="/discover">🔍 Discover</a>
         <a href="/create">➕ Create</a>
-        <a href="profile.html">👤 Profile</a>
+        <a href="/bookings">📅 Bookings</a>
+        <a href="/messages">💬 Messages</a>
+        <a href="/favorites">♥ Saved</a>
+        <a href="/profile">👤 Profile</a>
 
     </nav>
 
     <script src="/js/discover.js"></script>
 </body>
 </html>
-```

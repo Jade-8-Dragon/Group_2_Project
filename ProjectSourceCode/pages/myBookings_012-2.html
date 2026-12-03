@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!--
+  Gen AI usage (CSCI 3308 syllabus, "Usage of Gen AI tools"): Claude (Anthropic), via Claude Code, 2026-12-02.
+  Prompt: "First check github again for anything new, then launch agents to spec & build each one (tests first) - then open a PR"
+  Response (significant part): My Bookings page shell; src/resources/js/my_bookings.js fills in the requests.
+-->
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Reserve Music | My Bookings</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="/css/style.css">
+        <script src="/js/my_bookings.js" defer></script>
+    </head>
+    <body class="bg-light">
+        <nav class="navbar bg-white border-bottom">
+            <div class="container">
+                <a class="btn btn-link text-dark text-decoration-none" href="javascript:history.back()">&larr; Back</a>
+                <div class="d-flex flex-wrap justify-content-end gap-2">
+                    <a class="btn btn-outline-dark" href="/bookings">My Bookings</a>
+                    <a class="btn btn-outline-dark" href="/messages">Messages</a>
+                    <a class="btn btn-outline-dark" href="/favorites">Saved</a>
+                    <a class="btn btn-outline-dark" href="/logout">Logout</a>
+                    <a class="btn btn-outline-dark" href="/">Home</a>
+                    <a class="btn btn-outline-dark" href="/profile">Profile</a>
+                </div>
+            </div>
+        </nav>
+
+        <main class="container my-5" style="max-width: 800px;">
+            <h1 class="h3 mb-4">My Bookings</h1>
+            <div id="bookings-error" class="alert alert-danger d-none" role="alert"></div>
+            <div id="bookings-content">
+                <p class="text-muted">Loading your bookings...</p>
+            </div>
+        </main>
+    </body>
+</html>
