@@ -40,28 +40,8 @@
 
         .about-button {
             margin-left: auto;
-            padding: 8px 16px;
-            border: 1px solid #ccc;
-            border-radius: 20px;
-            background: white;
-            font: inherit;
-            cursor: pointer;
-        }
-
-        .about-button:hover {
-            background: #f2f2f2;
-        }
-
-        .about-panel {
-            box-sizing: border-box;
-            width: min(360px, calc(100% - 40px));
-            padding: 20px;
-            border: 1px solid #ccc;
-            border-radius: 10px;
-        }
-
-        .about-panel h2 {
-            margin-top: 0;
+            text-decoration: none;
+            color: black;
         }
 
         /* Main Content */
@@ -193,12 +173,9 @@
         <input type="search" class="search-bar"
             placeholder="Search...">
 
-        <button type="button" class="about-button" popovertarget="about-reserve-music">About</button>
-        <section class="about-panel" id="about-reserve-music" popover aria-labelledby="about-title">
-            <h2 id="about-title">About Reserve Music</h2>
-            <p>Reserve Music connects you with local bands and musicians for your event. Browse musicians, view their profiles, and check who’s available.</p>
-            <button type="button" popovertarget="about-reserve-music" popovertargetaction="hide">Close</button>
-        </section>
+        <a href="about_012-2.html" class="about-button">
+            About
+        </a>
 
     </div>
 
@@ -263,3 +240,4 @@
     <script src="/js/create.js"></script>
 </body>
 </html>
+```
