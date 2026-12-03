@@ -43,6 +43,8 @@ function loginCredentials(body = {}) {
   return { identifier, password };
 }
 
+const { GENRES, normalizeGenre } = require('./genres');
+
 function validateMusicianSetup(body = {}) {
   const text = value => (typeof value === 'string' ? value.trim() : '');
   const stageName = text(body.stage_name);
@@ -50,10 +52,14 @@ function validateMusicianSetup(body = {}) {
   const location = text(body.location);
   const priceText = text(body.starting_price);
   const avatarUrl = text(body.avatar_url);
+  const genreText = text(body.genre);
 
   if (!stageName || stageName.length > 100) return { error: 'Stage name must be 1-100 characters.' };
   if (bio.length > 500) return { error: 'Bio must be 500 characters or less.' };
   if (location.length > 100) return { error: 'Location must be 100 characters or less.' };
+
+  const genre = genreText ? normalizeGenre(genreText) : null;
+  if (genreText && !genre) return { error: 'Pick a genre from the list: ' + GENRES.join(', ') + '.' };
 
   let startingPrice = null;
   if (priceText) {
@@ -79,6 +85,7 @@ function validateMusicianSetup(body = {}) {
       location: location || null,
       startingPrice,
       avatarUrl: avatarUrl || null,
+      genre,
     },
   };
 }

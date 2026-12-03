@@ -4,7 +4,7 @@ const bcrypt = require('bcryptjs');
 const {generateToken, hashToken, sendPasswordResetEmail, sendVerificationEmail} = require('./email');
 const path = require('path');
 const { validateRegistration, validatePassword, loginCredentials, validateMusicianSetup } = require('./validation');
-const { musicianId, listMusicians, findMusician } = require('./musicians');
+const { musicianId, parseMusicianFilters, withFeaturedSong, listMusicians, findMusician } = require('./musicians');
 const { validateSongLinks, profileWithSongs } = require('./songLinks');
 const { requireLogin, requireApiLogin, requireMusician } = require('./auth');
 const featureRoutes = [
@@ -73,25 +73,25 @@ function createApp(db, { sessionSecret } = {}) {
       return res.redirect('/musician/setup?error=' + encodeURIComponent(result.error));
     }
 
-    const { stageName, bio, location, startingPrice, avatarUrl } = result.data;
+    const { stageName, bio, location, startingPrice, avatarUrl, genre } = result.data;
     const userId = req.session.user.user_id;
 
     try {
       await db.tx(async t => {
         const updated = await t.oneOrNone(
           `UPDATE musician_profiles
-           SET stage_name = $1, bio = $2, location = $3, starting_price = $4
+           SET stage_name = $1, bio = $2, location = $3, starting_price = $4, genre = $6
            WHERE user_id = $5
            RETURNING user_id`,
-          [stageName, bio, location, startingPrice, userId]
+          [stageName, bio, location, startingPrice, userId, genre]
         );
 
         // Older accounts may not have a profile row yet
         if (!updated) {
           await t.none(
-            `INSERT INTO musician_profiles (user_id, stage_name, bio, location, starting_price)
-             VALUES ($1, $2, $3, $4, $5)`,
-            [userId, stageName, bio, location, startingPrice]
+            `INSERT INTO musician_profiles (user_id, stage_name, bio, location, starting_price, genre)
+             VALUES ($1, $2, $3, $4, $5, $6)`,
+            [userId, stageName, bio, location, startingPrice, genre]
           );
         }
 
@@ -111,13 +111,14 @@ function createApp(db, { sessionSecret } = {}) {
     try {
       const profile = await db.oneOrNone(
         `SELECT u.username, u.email, u.user_type, u.avatar_url,
-                m.stage_name, m.bio, m.location, m.starting_price, m.song_links
+                m.stage_name, m.bio, m.location, m.starting_price, m.song_links,
+                m.genre, m.featured_song_url
          FROM users u
          LEFT JOIN musician_profiles m ON m.user_id = u.user_id
          WHERE u.user_id = $1`,
         [req.session.user.user_id]
       );
-      return res.json(profile && profileWithSongs(profile));
+      return res.json(profile && profileWithSongs(withFeaturedSong(profile)));
     } catch (error) {
       console.error('Could not load profile:', error.message);
       return res.status(500).json({ error: 'Server error' });
@@ -169,7 +170,9 @@ function createApp(db, { sessionSecret } = {}) {
 
   app.get('/api/musicians', requireApiLogin, async (req, res) => {
     try {
-      const musicians = await listMusicians(db, req.query.search);
+      const { filters, error } = parseMusicianFilters(req.query);
+      if (error) return res.status(400).json({ error });
+      const musicians = await listMusicians(db, filters);
       return res.json(musicians);
     } catch (error) {
       console.error('Could not load musicians:', error.message);
