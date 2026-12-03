@@ -110,15 +110,27 @@ function createApp(db, { sessionSecret } = {}) {
 
   app.get('/api/profile', requireApiLogin, async (req, res) => {
     try {
-      const profile = await db.oneOrNone(
-        `SELECT u.username, u.email, u.user_type, u.avatar_url,
-                m.stage_name, m.bio, m.location, m.starting_price, m.song_links,
-                m.genre, m.featured_song_url
-         FROM users u
-         LEFT JOIN musician_profiles m ON m.user_id = u.user_id
-         WHERE u.user_id = $1`,
-        [req.session.user.user_id]
-      );
+const profile = await db.oneOrNone(
+  `SELECT
+     u.username,
+     u.email,
+     u.user_type,
+     u.avatar_url,
+     CASE
+       WHEN u.user_type = 'musician' THEN m.bio
+       ELSE u.bio
+     END AS bio,
+     m.stage_name,
+     m.location,
+     m.starting_price,
+     m.song_links,
+     m.genre,
+     m.featured_song_url
+   FROM users u
+   LEFT JOIN musician_profiles m ON m.user_id = u.user_id
+   WHERE u.user_id = $1`,
+  [req.session.user.user_id]
+);
       return res.json(profile && profileWithSongs(withFeaturedSong(profile)));
     } catch (error) {
       console.error('Could not load profile:', error.message);
@@ -126,25 +138,65 @@ function createApp(db, { sessionSecret } = {}) {
     }
   });
 
-  app.patch('/api/profile', requireApiLogin, async (req, res) => {
-    const bio = typeof req.body.bio === 'string' ? req.body.bio.trim() : null;
-    if (bio === null) return res.status(400).json({ error: 'Bio must be text.' });
-    if (bio.length > 500) {
-      return res.status(400).json({ error: 'Bio must be 500 characters or less.' });
-    }
+app.patch('/api/profile', requireApiLogin, async (req, res) => {
+  const bio = typeof req.body.bio === 'string' ? req.body.bio.trim() : null;
+  if (bio === null) return res.status(400).json({ error: 'Bio must be text.' });
+  if (bio.length > 500) {
+    return res.status(400).json({ error: 'Bio must be 500 characters or less.' });
+  }
 
-    try {
-      const updated = await db.oneOrNone(
-        'UPDATE musician_profiles SET bio = $1 WHERE user_id = $2 RETURNING bio',
-        [bio, req.session.user.user_id]
-      );
-      if (!updated) return res.status(404).json({ error: 'Musician profile not found.' });
-      return res.json({ bio: updated.bio });
-    } catch (error) {
-      console.error('Could not save bio:', error.message);
-      return res.status(500).json({ error: 'Could not save bio.' });
-    }
-  });
+  try {
+    const updated = await db.oneOrNone(
+      'UPDATE musician_profiles SET bio = $1 WHERE user_id = $2 RETURNING bio',
+      [bio, req.session.user.user_id]
+    );
+    if (!updated) return res.status(404).json({ error: 'Musician profile not found.' });
+    return res.json({ bio: updated.bio });
+  } catch (error) {
+    console.error('Could not save bio:', error.message);
+    return res.status(500).json({ error: 'Could not save bio.' });
+  }
+});
+
+app.patch('/api/customer/profile', requireApiLogin, async (req, res) => {
+  if (req.session.user.user_type !== 'customer') {
+    return res.status(403).json({ error: 'Customers only.' });
+  }
+
+  const { bio, avatar_url } = req.body;
+
+  if (bio !== undefined &&
+      (typeof bio !== 'string' || bio.trim().length > 500)) {
+    return res.status(400).json({ error: 'Bio must be 500 characters or less.' });
+  }
+
+  if (avatar_url !== undefined &&
+      (typeof avatar_url !== 'string' ||
+       (avatar_url.trim() !== '' && !/^https?:\/\/.+/i.test(avatar_url.trim())))) {
+    return res.status(400).json({ error: 'Please provide a valid image URL.' });
+  }
+
+  try {
+    const updated = await db.one(
+      `UPDATE users
+       SET bio = COALESCE($1, bio),
+           avatar_url = CASE WHEN $2::boolean THEN $3 ELSE avatar_url END
+       WHERE user_id = $4
+       RETURNING bio, avatar_url`,
+      [
+        bio === undefined ? null : bio.trim(),
+        avatar_url !== undefined,
+        avatar_url === undefined ? null : avatar_url.trim() || null,
+        req.session.user.user_id
+      ]
+    );
+
+    return res.json({ success: true, ...updated });
+  } catch (error) {
+    console.error('Could not update customer profile:', error.message);
+    return res.status(500).json({ error: 'Could not update profile.' });
+  }
+});
 
   app.put('/api/profile/songs', requireApiLogin, async (req, res) => {
     const user = req.session.user;
