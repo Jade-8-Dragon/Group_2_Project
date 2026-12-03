@@ -35,7 +35,7 @@ function register(app, db, deps) {
                 other.user_id, other.username,
                 COALESCE(mp.stage_name, other.username) AS display_name,
                 m.body AS last_message,
-                to_char(m.created_at, 'YYYY-MM-DD"T"HH24:MI:SS') AS last_at,
+                to_char(m.created_at, 'YYYY-MM-DD"T"HH24:MI:SS') || 'Z' AS last_at,
                 m.created_at AS sort_at,
                 (SELECT COUNT(*)::int FROM messages u
                   WHERE u.sender_id = other.user_id AND u.recipient_id = $1 AND u.read_at IS NULL) AS unread
@@ -86,7 +86,7 @@ function register(app, db, deps) {
       const rows = await db.any(
         `SELECT * FROM (
            SELECT message_id, (sender_id = $1) AS from_me, body,
-                  to_char(created_at, 'YYYY-MM-DD"T"HH24:MI:SS') AS created_at
+                  to_char(created_at, 'YYYY-MM-DD"T"HH24:MI:SS') || 'Z' AS created_at
            FROM messages
            WHERE (sender_id = $1 AND recipient_id = $2) OR (sender_id = $2 AND recipient_id = $1)
            ORDER BY message_id DESC LIMIT $3
@@ -111,7 +111,7 @@ function register(app, db, deps) {
       if (!other) return;
       const message = await db.one(
         `INSERT INTO messages (sender_id, recipient_id, body) VALUES ($1, $2, $3)
-         RETURNING message_id, true AS from_me, body, to_char(created_at, 'YYYY-MM-DD"T"HH24:MI:SS') AS created_at`,
+         RETURNING message_id, true AS from_me, body, to_char(created_at, 'YYYY-MM-DD"T"HH24:MI:SS') || 'Z' AS created_at`,
         [req.session.user.user_id, other.user_id, result.body]
       );
       return res.status(201).json(message);
