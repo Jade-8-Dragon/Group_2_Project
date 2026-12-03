@@ -11,6 +11,11 @@
 <html lang="en" class="profile-page">
     <head>
         <script src="/js/musicians_profile.js" defer></script>
+        <script src="/js/availability.js" defer></script>
+        <script src="/js/bookings.js" defer></script>
+        <script src="/js/reviews.js" defer></script>
+        <script src="/js/favorites.js" defer></script>
+        <script src="/js/messages.js" defer></script>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Reserve Music | Musician</title>
@@ -112,6 +117,10 @@
                     </div>
                 </div>
             </div>
+
+            <!--Feature mount points: each is filled by its own script in /js/-->
+            <div id="profile-actions" class="d-flex flex-wrap gap-2 mt-4"></div>   <!--favorites.js, messages.js-->
+            <section id="availability-section" class="mt-4"></section>              <!--availability.js + bookings.js (#123, #125)-->
 
             <div class="card shadow-sm mt-4" id="profile-reviews" hidden>
                 <div class="card-body p-4">

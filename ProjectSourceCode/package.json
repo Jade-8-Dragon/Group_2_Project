@@ -5,7 +5,7 @@
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
-    "test": "mocha --timeout 10000 \"test/**/*.spec.js\""
+    "test": "node --test test/*.test.js && mocha --timeout 10000 \"test/**/*.spec.js\""
   },
   "dependencies": {
     "axios": "^1.21.0",

@@ -6,6 +6,15 @@ const path = require('path');
 const { validateRegistration, validatePassword, loginCredentials, validateMusicianSetup } = require('./validation');
 const { musicianId, listMusicians, findMusician } = require('./musicians');
 const { validateSongLinks, profileWithSongs } = require('./songLinks');
+const { requireLogin, requireApiLogin, requireMusician } = require('./auth');
+const featureRoutes = [
+  require('./routes/availability'),
+  require('./routes/discover'),
+  require('./routes/bookings'),
+  require('./routes/reviews'),
+  require('./routes/messages'),
+  require('./routes/favorites'),
+];
 
 const pages = path.resolve(__dirname, '..', 'pages');
 const resources = path.join(__dirname, 'resources');
@@ -27,11 +36,6 @@ function createApp(db, { sessionSecret } = {}) {
     saveUninitialized: false,
     cookie: { httpOnly: true, sameSite: 'lax' },
   }));
-
-  const requireLogin = (req, res, next) => {
-    if (!req.session.user) return res.redirect('/login');
-    next();
-  };
 
   app.get('/', (req, res) => res.redirect(req.session.user ? '/discover' : '/login'));
   app.get('/health', (req, res) => res.json({ status: 'ok' }));
@@ -58,11 +62,6 @@ function createApp(db, { sessionSecret } = {}) {
       : 'userProfile_012-2.html';
     return res.sendFile(path.join(pages, file));
   });
-
-    const requireMusician = (req, res, next) => {
-    if (req.session.user.user_type !== 'musician') return res.redirect('/discover');
-    next();
-  };
 
   app.get('/musician/setup', requireLogin, requireMusician, (req, res) => {
     return res.sendFile(path.join(pages, 'musicianSetup_012-2.html'));
@@ -105,11 +104,6 @@ function createApp(db, { sessionSecret } = {}) {
       return res.redirect('/musician/setup?error=' + encodeURIComponent('Could not save your profile.'));
     }
   });
-
-  const requireApiLogin = (req, res, next) => {
-    if (!req.session.user) return res.status(401).json({ error: 'Please log in.' });
-    next();
-  };
 
   app.get('/api/me', requireApiLogin, (req, res) => res.json(req.session.user));
 
@@ -593,6 +587,11 @@ app.post('/reset-password', async (req, res) => {
   app.get('/profile.html', (req, res) => {
     res.redirect('/profile');
   });
+
+  // Feature routes, one module each in src/routes/
+  for (const routes of featureRoutes) {
+    routes.register(app, db, { requireLogin, requireApiLogin, requireMusician, pages });
+  }
 
   return app;
 }
