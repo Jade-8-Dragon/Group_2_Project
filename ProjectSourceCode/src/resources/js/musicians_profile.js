@@ -119,8 +119,6 @@ async function loadProfile() {
             document.getElementById('song-editor').hidden = false;
             document.getElementById('bio-edit').classList.remove('d-none');
             document.getElementById('profile-email').hidden = false;
-            document.getElementById('profile-reviews').hidden = false;
-            loadReviews();
         }
 
         setText('musician-name', p.stage_name || p.username, 'Musician');
@@ -140,40 +138,6 @@ async function loadProfile() {
     } catch (err) {
         console.error('Could not load profile', err);
         songPlayer.textContent = err.message;
-    }
-}
-
-// ---------- Reviews ----------
-async function loadReviews() {
-    const box = document.getElementById('reviews');
-    try {
-        const res = await fetch('/api/reviews');
-        if (!res.ok) { box.textContent = 'Could not load reviews.'; return; }
-        const reviews = await res.json();
-
-        box.textContent = '';
-        if (reviews.length === 0) {
-            box.textContent = 'No reviews yet.';
-            return;
-        }
-
-        reviews.forEach(r => {
-            const item = document.createElement('div');
-            item.className = 'border rounded p-3 mb-2';
-
-            const head = document.createElement('strong');
-            head.textContent = r.customer_name + ' · ' + '★'.repeat(r.rating);
-
-            const body = document.createElement('p');
-            body.className = 'mb-0';
-            body.textContent = r.comment || '';
-
-            item.append(head, body);
-            box.appendChild(item);
-        });
-    } catch (err) {
-        console.error('Could not load reviews', err);
-        box.textContent = 'Could not load reviews.';
     }
 }
 
