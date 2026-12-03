@@ -1,10 +1,15 @@
+<!--
+  Gen AI usage (CSCI 3308 syllabus, "Usage of Gen AI tools"): Claude (Anthropic), via Claude Code, 2026-12-02.
+  Prompt: "First check github again for anything new, then launch agents to spec & build each one (tests first) - then open a PR"
+  Response (significant part): Turned the placeholder Create page into a "Post your availability" form and list of the musician's upcoming slots.
+-->
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create</title>
+    <title>Post availability</title>
 
     <style>
         body {
@@ -68,6 +73,61 @@
             resize: vertical;
         }
 
+        .create-container label {
+            display: block;
+            text-align: left;
+            width: 90%;
+            margin: 10px auto 0;
+            font-weight: bold;
+        }
+
+        .create-container input[type="date"],
+        .create-container input[type="time"],
+        .create-container input[type="number"],
+        .create-container input[type="text"] {
+            display: block;
+            margin: 4px auto 10px;
+        }
+
+        .form-error {
+            color: #b00020;
+            margin: 6px 0;
+            min-height: 1.2em;
+        }
+
+        .form-success {
+            color: #1b7a34;
+        }
+
+        .slot-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: left;
+        }
+
+        .slot-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .slot-booked {
+            font-size: 12px;
+            background: #1b7a34;
+            color: white;
+            border-radius: 10px;
+            padding: 2px 8px;
+        }
+
+        button.delete-slot {
+            background-color: #b00020;
+            padding: 8px 14px;
+        }
+
         button {
             padding: 12px 25px;
             background-color: #333;
@@ -120,29 +180,46 @@
     <!-- Main Content -->
     <div class="main-content">
 
-        <h1>Create a Post</h1>
-        <p>Create a show or a post for your band!</p>
+        <!-- Customers: only musicians post availability -->
+        <div id="customer-note" class="create-container" hidden>
+            <h1>Post your availability</h1>
+            <p>Only musicians post availability. Browse musicians and see who is free on your date.</p>
+            <p><a href="/discover">Go to Discover</a></p>
+        </div>
 
-        <div class="create-container">
+        <!-- Musicians -->
+        <div id="musician-area" hidden>
+            <h1>Post your availability</h1>
+            <p>Tell customers when you are free, where you can play, and your price for that slot.</p>
 
-            <form>
+            <div class="create-container">
+                <form id="availability-form" novalidate>
+                    <label for="event-date">Date</label>
+                    <input type="date" id="event-date" required>
 
-                <input type="text"
-                    placeholder="Post Title"
-                    required>
+                    <label for="start-time">Start time</label>
+                    <input type="time" id="start-time" required>
 
-                <br>
+                    <label for="end-time">End time</label>
+                    <input type="time" id="end-time" required>
 
-                <textarea
-                    placeholder="Write your post here..."
-                    required></textarea>
+                    <label for="area">Area you can play in (optional)</label>
+                    <input type="text" id="area" maxlength="100" placeholder="e.g. Boulder and Denver">
 
-                <br>
+                    <label for="price">Price for this slot in dollars (optional)</label>
+                    <input type="number" id="price" min="0" max="100000" step="0.01" placeholder="e.g. 250">
 
-                <button type="submit">Publish Post</button>
+                    <div id="form-error" class="form-error" role="alert"></div>
+                    <button type="submit" id="post-button">Post availability</button>
+                </form>
+            </div>
 
-            </form>
-
+            <div class="create-container">
+                <h2>Your upcoming availability</h2>
+                <ul id="slot-list" class="slot-list"></ul>
+                <p id="slot-empty" hidden>You have not posted any upcoming availability yet.</p>
+                <div id="list-error" class="form-error" role="alert"></div>
+            </div>
         </div>
 
     </div>
