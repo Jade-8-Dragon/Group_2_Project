@@ -68,9 +68,10 @@ function createApp(db, { sessionSecret } = {}) {
   });
 
   app.post('/musician/setup', requireLogin, requireMusician, async (req, res) => {
+    const editMode = req.query.mode === 'edit' ? '&mode=edit' : '';
     const result = validateMusicianSetup(req.body);
     if (result.error) {
-      return res.redirect('/musician/setup?error=' + encodeURIComponent(result.error));
+      return res.redirect('/musician/setup?error=' + encodeURIComponent(result.error) + editMode);
     }
 
     const { stageName, bio, location, startingPrice, avatarUrl, genre } = result.data;
@@ -101,7 +102,7 @@ function createApp(db, { sessionSecret } = {}) {
       return res.redirect('/profile');
     } catch (error) {
       console.error('Could not save musician setup:', error.message);
-      return res.redirect('/musician/setup?error=' + encodeURIComponent('Could not save your profile.'));
+      return res.redirect('/musician/setup?error=' + encodeURIComponent('Could not save your profile.') + editMode);
     }
   });
 
