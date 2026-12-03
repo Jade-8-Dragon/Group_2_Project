@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <!--
   Gen AI usage (CSCI 3308 syllabus, "Usage of Gen AI tools"): Claude (Anthropic), via Claude Code, 2026-11-02.
@@ -20,75 +21,85 @@
         <link rel="stylesheet" href="/css/style.css">
     </head>
 
-    <script>
-        async function loadProfile() {
-            try {
-                const res = await fetch('/api/profile');
-                if (res.status === 401) {
-                    window.location.href = '/login';
-                    return;
-                }
-                const p = await res.json();
-
-                document.getElementById('username').textContent = p.stage_name || p.username;
-                document.getElementById('bio').textContent =
-                    p.bio || 'This user has not written a bio yet.';
-                if (p.avatar_url) {
-                    document.getElementById('avatar').src = p.avatar_url;
-                }
-            } catch (err) {
-                console.error('Could not load profile', err);
-            }
-        }
-        document.addEventListener('DOMContentLoaded', loadProfile);
-    </script>
-
     <body class="bg-light">
         <!--Nav bar: Back on the left, Logout / Home / Profile on the right (same as the other wireframes)-->
-      <nav class="navbar bg-white border-bottom py-3">
-    <div class="container d-flex align-items-center flex-wrap gap-3">
+        <nav class="navbar bg-white border-bottom py-3">
+            <div class="container d-flex align-items-center flex-wrap gap-3">
 
-        <!-- Far left -->
-        <div class="flex-shrink-0">
-            <a class="btn btn-link text-dark text-decoration-none"
-               href="javascript:history.back()">&larr; Back</a>
-        </div>
+                <!-- Far left -->
+                <div class="flex-shrink-0">
+                    <a class="btn btn-link text-dark text-decoration-none"
+                       href="javascript:history.back()">&larr; Back</a>
+                </div>
 
-        <!-- Four middle buttons -->
-        <div class="d-flex flex-grow-1 justify-content-center flex-wrap gap-3">
-            <a class="btn btn-outline-dark" href="/bookings">My Bookings</a>
-            <a class="btn btn-outline-dark" href="/messages">Messages</a>
-            <a class="btn btn-outline-dark" href="/favorites">Saved</a>
-            <a class="btn btn-outline-dark" href="/">Home</a>
-        </div>
+                <!-- Four middle buttons -->
+                <div class="d-flex flex-grow-1 justify-content-center flex-wrap gap-3">
+                    <a class="btn btn-outline-dark" href="/bookings">My Bookings</a>
+                    <a class="btn btn-outline-dark" href="/messages">Messages</a>
+                    <a class="btn btn-outline-dark" href="/favorites">Saved</a>
+                    <a class="btn btn-outline-dark" href="/">Home</a>
+                </div>
 
-        <!-- Far right -->
-        <div class="d-flex flex-shrink-0 gap-2">
-            <a class="btn btn-outline-dark" href="/profile">Profile</a>
-            <a class="btn btn-outline-dark" href="/logout">Logout</a>
-        </div>
+                <!-- Far right -->
+                <div class="d-flex flex-shrink-0 gap-2">
+                    <a class="btn btn-outline-dark" href="/profile">Profile</a>
+                    <a class="btn btn-outline-dark" href="/logout">Logout</a>
+                </div>
 
-    </div>
-</nav>
+            </div>
+        </nav>
 
         <main class="container my-5">
             <!--Profile card: avatar left, username + bio right (from profile.jpeg)-->
             <div class="card shadow-sm">
                 <div class="card-body p-4">
                     <div class="row align-items-center g-4">
+
                         <!--Avatar-->
                         <div class="col-12 col-md-auto text-center">
                             <img id="avatar" src="https://placehold.co/180x180?text=Avatar"
                                  alt="Profile picture" class="img-thumbnail" width="180" height="180">
+
+                            <div class="mt-2">
+                                <input
+                                    type="url"
+                                    id="avatar-input"
+                                    class="form-control form-control-sm"
+                                    placeholder="Paste image URL"
+                                >
+                                <button id="avatar-save" class="btn btn-sm btn-dark mt-2" type="button">
+                                    Update picture
+                                </button>
+                                <div id="avatar-error" class="text-danger small mt-1"></div>
+                            </div>
                         </div>
 
                         <!--Username and bio-->
                         <div class="col">
                             <h1 id="username" class="h2 mb-2">Username</h1>
-                            <p id="bio" class="text-muted mb-0">
-                                Bio goes here. A few sentences about who this user is.
+
+                            <p id="bio" class="text-muted mb-2">
+                                This user has not written a bio yet.
                             </p>
+
+                            <div id="bio-editor" class="d-none">
+                                <textarea id="bio-input" class="form-control mb-2"
+                                          rows="4" maxlength="500"></textarea>
+
+                                <div class="d-flex align-items-center gap-2">
+                                    <button id="bio-save" class="btn btn-sm btn-dark" type="button">Save</button>
+                                    <button id="bio-cancel" class="btn btn-sm btn-outline-secondary" type="button">Cancel</button>
+                                    <small id="bio-count" class="text-muted ms-auto"></small>
+                                </div>
+
+                                <div id="bio-error" class="text-danger small mt-1"></div>
+                            </div>
+
+                            <button id="bio-edit" class="btn btn-sm btn-outline-dark mt-2" type="button">
+                                Edit bio
+                            </button>
                         </div>
+
                     </div>
                 </div>
             </div>
@@ -97,5 +108,123 @@
         <footer class="text-center text-muted py-3">
             <p class="mb-0">&copy; 2026 Group 2 Project</p>
         </footer>
+
+        <script>
+            async function loadProfile() {
+                try {
+                    const res = await fetch('/api/profile');
+
+                    if (res.status === 401) {
+                        window.location.href = '/login';
+                        return;
+                    }
+
+                    const p = await res.json();
+
+                    document.getElementById('username').textContent =
+                        p.username || 'Username';
+
+                    document.getElementById('bio').textContent =
+                        p.bio || 'This user has not written a bio yet.';
+
+                    document.getElementById('bio-input').value = p.bio || '';
+
+                    if (p.avatar_url) {
+                        document.getElementById('avatar').src = p.avatar_url;
+                        document.getElementById('avatar-input').value = p.avatar_url;
+                    }
+                } catch (err) {
+                    console.error('Could not load profile', err);
+                }
+            }
+
+            function startBioEdit() {
+                const bio = document.getElementById('bio').textContent;
+
+                document.getElementById('bio-input').value =
+                    bio === 'This user has not written a bio yet.' ? '' : bio;
+
+                document.getElementById('bio').classList.add('d-none');
+                document.getElementById('bio-editor').classList.remove('d-none');
+
+                updateBioCount();
+            }
+
+            function cancelBioEdit() {
+                document.getElementById('bio-editor').classList.add('d-none');
+                document.getElementById('bio').classList.remove('d-none');
+                document.getElementById('bio-error').textContent = '';
+            }
+
+            function updateBioCount() {
+                const length = document.getElementById('bio-input').value.length;
+                document.getElementById('bio-count').textContent = `${length}/500`;
+            }
+
+            async function saveBio() {
+                const bio = document.getElementById('bio-input').value;
+                const error = document.getElementById('bio-error');
+
+                error.textContent = '';
+
+                try {
+                    const res = await fetch('/api/customer/profile', {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ bio })
+                    });
+
+                    const data = await res.json();
+
+                    if (!res.ok) {
+                        throw new Error(data.error || 'Could not save bio.');
+                    }
+
+                    document.getElementById('bio').textContent =
+                        data.bio || 'This user has not written a bio yet.';
+
+                    cancelBioEdit();
+                } catch (err) {
+                    error.textContent = err.message;
+                }
+            }
+
+            async function saveAvatar() {
+                const avatarUrl = document.getElementById('avatar-input').value.trim();
+                const error = document.getElementById('avatar-error');
+
+                error.textContent = '';
+
+                try {
+                    const res = await fetch('/api/customer/profile', {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ avatar_url: avatarUrl })
+                    });
+
+                    const data = await res.json();
+
+                    if (!res.ok) {
+                        throw new Error(data.error || 'Could not update picture.');
+                    }
+
+                    document.getElementById('avatar').src =
+                        data.avatar_url || 'https://placehold.co/180x180?text=Avatar';
+                } catch (err) {
+                    error.textContent = err.message;
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                document.getElementById('bio-edit').addEventListener('click', startBioEdit);
+                document.getElementById('bio-save').addEventListener('click', saveBio);
+                document.getElementById('bio-cancel').addEventListener('click', cancelBioEdit);
+                document.getElementById('bio-input').addEventListener('input', updateBioCount);
+                document.getElementById('avatar-save').addEventListener('click', saveAvatar);
+
+                loadProfile();
+            });
+        </script>
     </body>
 </html>
+```
