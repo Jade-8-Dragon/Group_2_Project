@@ -84,7 +84,9 @@ http://localhost:3000
 
 # Application Deployment
 
-The link to the deployed application will be posted here when the app is complete
+The app is live on Render: **https://reserve-music.onrender.com**
+
+It runs as a Render web service connected to a Render PostgreSQL database, and redeploys automatically when a change is merged into `main`.
 
 # Running the Tests
 
