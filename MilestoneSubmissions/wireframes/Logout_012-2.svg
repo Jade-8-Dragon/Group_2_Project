@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420" viewBox="0 0 420 420">
+<!--
+  Gen AI usage (CSCI 3308 syllabus, "Usage of Gen AI tools"): Claude (Anthropic), via Claude Code, 2026-12-04.
+  Prompt: "go, yes Going-Merry-Crypto is Cody. And record the demo video on your own using the automated processes. I think we already have tools to make PDFs on this Mac so use those if you can before installing something else"
+  Response (significant part): Claude drew this wireframe with a Python script, matching the style of the team's existing SVG wireframes and the layout of the page as built.
+-->
+<title>Logged Out Wireframe - Team 012-2</title>
+<rect width="420" height="420" fill="#fff"/>
+<rect x="10" y="10" width="400" height="355" rx="14" fill="none" stroke="#333" stroke-width="2"/>
+<text x="210" y="130" font-family="Helvetica, Arial, sans-serif" font-size="22" text-anchor="middle" font-weight="bold" fill="#222">Logged Out</text>
+<text x="210" y="170" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="normal" fill="#444">You have been logged out.</text>
+<rect x="135" y="210" width="150" height="34" rx="6" fill="#e8eef8" stroke="#333" stroke-width="1.5"/>
+<text x="210.0" y="232.0" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">Log back in</text>
+<text x="210" y="398" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#666">Logged Out - Team 012-2</text>
+</svg>

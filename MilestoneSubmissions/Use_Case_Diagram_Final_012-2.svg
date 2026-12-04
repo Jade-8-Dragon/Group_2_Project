@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="760" viewBox="0 0 900 760">
+<!--
+  Gen AI usage (CSCI 3308 syllabus, "Usage of Gen AI tools"): Claude (Anthropic), via Claude Code, 2026-12-04.
+  Prompt: "go, yes Going-Merry-Crypto is Cody. And record the demo video on your own using the automated processes. I think we already have tools to make PDFs on this Mac so use those if you can before installing something else"
+  Response (significant part): Claude drew this updated use case diagram with a Python script. It builds on the team's hand-drawn proposal diagram (Use_Case_Diagram_012-2.pdf) and adds the features built since: email verification, password reset, bookings, messaging, favorites and reviews.
+-->
+<title>Reserve Music use case diagram - Team 012-2</title>
+<rect width="900" height="760" fill="#fff"/>
+<text x="450.0" y="40" font-family="Helvetica, Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold" fill="#222">Reserve Music - Use Case Diagram (Team 012-2)</text>
+<rect x="230" y="62" width="440" height="678" rx="10" fill="none" stroke="#333" stroke-width="2"/>
+<text x="450" y="88" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#222">Reserve Music website</text>
+<circle cx="95" cy="300" r="14" fill="none" stroke="#333" stroke-width="2"/>
+<line x1="95" y1="314" x2="95" y2="354" stroke="#333" stroke-width="2"/>
+<line x1="73" y1="328" x2="117" y2="328" stroke="#333" stroke-width="2"/>
+<line x1="95" y1="354" x2="79" y2="384" stroke="#333" stroke-width="2"/>
+<line x1="95" y1="354" x2="111" y2="384" stroke="#333" stroke-width="2"/>
+<text x="95" y="406" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">Customer</text>
+<circle cx="805" cy="300" r="14" fill="none" stroke="#333" stroke-width="2"/>
+<line x1="805" y1="314" x2="805" y2="354" stroke="#333" stroke-width="2"/>
+<line x1="783" y1="328" x2="827" y2="328" stroke="#333" stroke-width="2"/>
+<line x1="805" y1="354" x2="789" y2="384" stroke="#333" stroke-width="2"/>
+<line x1="805" y1="354" x2="821" y2="384" stroke="#333" stroke-width="2"/>
+<text x="805" y="406" font-family="Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#222">Musician</text>
+<ellipse cx="450" cy="118" rx="190" ry="18" fill="#f7f9fc" stroke="#333" stroke-width="1.5"/>
+<text x="450" y="123" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">Register and verify email</text>
+<line x1="119" y1="328" x2="260" y2="118" stroke="#777" stroke-width="1"/>
+<line x1="781" y1="328" x2="640" y2="118" stroke="#777" stroke-width="1"/>
+<ellipse cx="450" cy="163" rx="190" ry="18" fill="#f7f9fc" stroke="#333" stroke-width="1.5"/>
+<text x="450" y="168" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">Log in / log out</text>
+<line x1="119" y1="328" x2="260" y2="163" stroke="#777" stroke-width="1"/>
+<line x1="781" y1="328" x2="640" y2="163" stroke="#777" stroke-width="1"/>
+<ellipse cx="450" cy="208" rx="190" ry="18" fill="#f7f9fc" stroke="#333" stroke-width="1.5"/>
+<text x="450" y="213" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">Reset forgotten password</text>
+<line x1="119" y1="328" x2="260" y2="208" stroke="#777" stroke-width="1"/>
+<line x1="781" y1="328" x2="640" y2="208" stroke="#777" stroke-width="1"/>
+<ellipse cx="450" cy="253" rx="190" ry="18" fill="#f7f9fc" stroke="#333" stroke-width="1.5"/>
+<text x="450" y="258" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">View / edit own profile</text>
+<line x1="119" y1="328" x2="260" y2="253" stroke="#777" stroke-width="1"/>
+<line x1="781" y1="328" x2="640" y2="253" stroke="#777" stroke-width="1"/>
+<ellipse cx="450" cy="298" rx="190" ry="18" fill="#f7f9fc" stroke="#333" stroke-width="1.5"/>
+<text x="450" y="303" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">Set up musician profile + song links</text>
+<line x1="781" y1="328" x2="640" y2="298" stroke="#777" stroke-width="1"/>
+<ellipse cx="450" cy="343" rx="190" ry="18" fill="#f7f9fc" stroke="#333" stroke-width="1.5"/>
+<text x="450" y="348" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">Post / delete availability</text>
+<line x1="781" y1="328" x2="640" y2="343" stroke="#777" stroke-width="1"/>
+<ellipse cx="450" cy="388" rx="190" ry="18" fill="#f7f9fc" stroke="#333" stroke-width="1.5"/>
+<text x="450" y="393" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">Browse and filter musicians</text>
+<line x1="119" y1="328" x2="260" y2="388" stroke="#777" stroke-width="1"/>
+<line x1="781" y1="328" x2="640" y2="388" stroke="#777" stroke-width="1"/>
+<ellipse cx="450" cy="433" rx="190" ry="18" fill="#f7f9fc" stroke="#333" stroke-width="1.5"/>
+<text x="450" y="438" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">View musician profile</text>
+<line x1="119" y1="328" x2="260" y2="433" stroke="#777" stroke-width="1"/>
+<line x1="781" y1="328" x2="640" y2="433" stroke="#777" stroke-width="1"/>
+<ellipse cx="450" cy="478" rx="190" ry="18" fill="#f7f9fc" stroke="#333" stroke-width="1.5"/>
+<text x="450" y="483" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">Request a booking</text>
+<line x1="119" y1="328" x2="260" y2="478" stroke="#777" stroke-width="1"/>
+<ellipse cx="450" cy="523" rx="190" ry="18" fill="#f7f9fc" stroke="#333" stroke-width="1.5"/>
+<text x="450" y="528" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">Accept / decline booking</text>
+<line x1="781" y1="328" x2="640" y2="523" stroke="#777" stroke-width="1"/>
+<ellipse cx="450" cy="568" rx="190" ry="18" fill="#f7f9fc" stroke="#333" stroke-width="1.5"/>
+<text x="450" y="573" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">Cancel a booking</text>
+<line x1="119" y1="328" x2="260" y2="568" stroke="#777" stroke-width="1"/>
+<line x1="781" y1="328" x2="640" y2="568" stroke="#777" stroke-width="1"/>
+<ellipse cx="450" cy="613" rx="190" ry="18" fill="#f7f9fc" stroke="#333" stroke-width="1.5"/>
+<text x="450" y="618" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">Message each other</text>
+<line x1="119" y1="328" x2="260" y2="613" stroke="#777" stroke-width="1"/>
+<line x1="781" y1="328" x2="640" y2="613" stroke="#777" stroke-width="1"/>
+<ellipse cx="450" cy="658" rx="190" ry="18" fill="#f7f9fc" stroke="#333" stroke-width="1.5"/>
+<text x="450" y="663" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">Save favorite musicians</text>
+<line x1="119" y1="328" x2="260" y2="658" stroke="#777" stroke-width="1"/>
+<ellipse cx="450" cy="703" rx="190" ry="18" fill="#f7f9fc" stroke="#333" stroke-width="1.5"/>
+<text x="450" y="708" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">Review after a completed booking</text>
+<line x1="119" y1="328" x2="260" y2="703" stroke="#777" stroke-width="1"/>
+</svg>

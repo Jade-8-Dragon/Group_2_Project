@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="845" viewBox="0 0 420 845">
+<!--
+  Gen AI usage (CSCI 3308 syllabus, "Usage of Gen AI tools"): Claude (Anthropic), via Claude Code, 2026-12-04.
+  Prompt: "go, yes Going-Merry-Crypto is Cody. And record the demo video on your own using the automated processes. I think we already have tools to make PDFs on this Mac so use those if you can before installing something else"
+  Response (significant part): Claude drew this wireframe with a Python script, matching the style of the team's existing SVG wireframes and the layout of the page as built.
+-->
+<title>Musician Setup Wireframe - Team 012-2</title>
+<rect width="420" height="845" fill="#fff"/>
+<rect x="10" y="10" width="400" height="780" rx="14" fill="none" stroke="#333" stroke-width="2"/>
+<text x="210" y="60" font-family="Helvetica, Arial, sans-serif" font-size="19" text-anchor="middle" font-weight="bold" fill="#222">Set up your musician profile</text>
+<text x="210" y="84" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#555">Tell customers about yourself. You can change</text>
+<text x="210" y="100" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#555">any of this later from your profile page.</text>
+<text x="36" y="135" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#222">Stage name *</text>
+<rect x="36" y="143" width="348" height="32" rx="4" fill="none" stroke="#333" stroke-width="1.5"/>
+<text x="46" y="164.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#888">e.g. The Midnight Owls</text>
+<text x="36" y="201" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#222">Bio</text>
+<rect x="36" y="209" width="348" height="80" rx="4" fill="none" stroke="#333" stroke-width="1.5"/>
+<text x="46" y="254.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#888">What kind of music do you play?</text>
+<text x="36" y="303" font-family="Helvetica, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#777">Up to 500 characters.</text>
+<text x="36" y="321" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#222">Location</text>
+<rect x="36" y="329" width="348" height="32" rx="4" fill="none" stroke="#333" stroke-width="1.5"/>
+<text x="46" y="350.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#888">City, State</text>
+<text x="36" y="387" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#222">Starting price</text>
+<rect x="36" y="395" width="348" height="32" rx="4" fill="none" stroke="#333" stroke-width="1.5"/>
+<text x="46" y="416.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#888">$ 0.00</text>
+<text x="36" y="453" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#222">Genre</text>
+<rect x="36" y="461" width="348" height="32" rx="4" fill="none" stroke="#333" stroke-width="1.5"/>
+<text x="46" y="482.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#888">Choose a genre  v</text>
+<text x="36" y="519" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#222">Profile picture URL</text>
+<rect x="36" y="527" width="348" height="32" rx="4" fill="none" stroke="#333" stroke-width="1.5"/>
+<text x="46" y="548.0" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#888">https://example.com/photo.jpg</text>
+<text x="36" y="607" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#2a5db0">Skip for now</text>
+<rect x="244" y="587" width="140" height="34" rx="6" fill="#e8eef8" stroke="#333" stroke-width="1.5"/>
+<text x="314.0" y="609.0" font-family="Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#222">Save and continue</text>
+<text x="210" y="823" font-family="Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#666">Musician Setup - Team 012-2</text>
+</svg>
